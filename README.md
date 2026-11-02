@@ -21,3 +21,7 @@ The simulation uses filtered synaptic input, leaky membrane integration, and thr
 The neuron body adapts Jmarchn's [Neuron simple icon](https://commons.wikimedia.org/wiki/File:Neuron_simple_icon.svg), with its axon and terminals removed, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 The site has not been published by these local edits.
+
+## Homepage draft update — November 2026
+
+The homepage now has a recent-updates strip and a full News & activities timeline, inspired by the breadth of researcher news pages but using this site's own design. See `HOMEPAGE-CHANGES.md` for the list of changes, future update instructions and items to approve before publishing. The interactive lesson was intentionally left untouched.
