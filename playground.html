@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="description" content="A guided, interactive introduction to spiking neurons, weighted connections, and neuromodulation." />
+  <title>Spikes and Modulation — AbdelQader AlKilany</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="playground.css" />
+</head>
+<body class="play-page">
+  <a class="skip-link" href="#lab-main">Skip to the lesson</a>
+  <header class="lab-header">
+    <a class="lab-back" href="index.html" aria-label="Back to portfolio">← <span>Portfolio</span></a>
+    <a href="index.html" class="lab-brand" aria-label="AbdelQader AlKilany, portfolio">a<span>.</span></a>
+    <span class="lab-name">SPIKES AND MODULATION</span>
+    <span class="lab-progress" id="lab-progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Chapter 1 of 7"><span class="lab-progress-fill"></span></span>
+  </header>
+
+  <nav class="section-navigation" aria-label="Lesson sections">
+    <button type="button" id="previous-btn" class="section-nav-button section-nav-previous" aria-label="Previous section">
+      <span class="edge-fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="section-nav-arrow" aria-hidden="true">←</span><span class="section-nav-label" id="previous-label">Previous</span>
+    </button>
+    <button type="button" id="next-btn" class="section-nav-button section-nav-next" aria-label="Next section">
+      <span class="edge-fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="section-nav-label" id="next-label">Next</span><span class="section-nav-arrow" aria-hidden="true">→</span>
+    </button>
+  </nav>
+
+  <main id="lab-main" class="lab-shell">
+    <div class="stage-viewport">
+    <section class="learning-shell" aria-label="Interactive spiking neural network lesson">
+      <div class="lab-stage-header" aria-live="polite" aria-atomic="true">
+        <span class="chapter-kicker" id="chapter-kicker">SINGLE NEURON</span>
+        <h1 id="chapter-title">A neuron is waiting.</h1>
+        <p id="chapter-description">Click the neuron to make it spike. Follow its signal along the axon and out of view.</p>
+      </div>
+
+      <div class="network-stage">
+        <svg id="network-svg" viewBox="0 0 1200 760" role="group" aria-label="Interactive neural network. Click neurons or use the keyboard shortcuts shown below.">
+          <title>Spiking neural network demonstration</title>
+        </svg>
+      </div>
+
+      <div class="lab-interaction">
+        <p class="interaction-hint" id="interaction-hint">Click the neuron or press Space.</p>
+        <p class="interaction-feedback" id="feedback" role="status" aria-live="polite">The neuron is ready.</p>
+        <button type="button" id="reset-btn" class="small-reset" aria-label="Reset this scene">↺ <span>Reset</span></button>
+      </div>
+
+      <div class="lab-extras">
+        <div class="experiment-controls" id="tau-controls" hidden>
+          <span class="control-label">TIME CONSTANT</span>
+          <span class="control-note tau-note">τ↓ = faster leak · τ↑ = longer memory</span>
+          <button type="button" class="experiment-action" id="replay-train">Replay 3 spikes ↻</button>
+          <span class="control-note">Same timing, every replay.</span>
+        </div>
+        <div class="experiment-controls adaptive-experiment" id="adaptive-controls" hidden>
+          <div class="adaptive-topline">
+            <span class="control-label">NETWORK</span>
+            <button type="button" id="mode-fixed" class="target-button active" aria-pressed="true">Fixed</button>
+            <button type="button" id="mode-adaptive" class="target-button" aria-pressed="false">Adaptive</button>
+            <button type="button" class="experiment-action" id="replay-trial">Replay same input ↻</button>
+          </div>
+          <div class="experiment-results" aria-live="polite">
+            <span><strong>FIXED</strong> <span id="fixed-result">Not tested yet</span></span>
+            <span><strong>ADAPTIVE</strong> <span id="adaptive-result">Not tested yet</span></span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="research-end" id="research-end" aria-hidden="true" inert>
+      <div class="research-content">
+        <div>
+          <span class="chapter-kicker">THE RESEARCH</span>
+          <h2>What happens when a real network learns <em>when to adapt?</em></h2>
+          <p>In my research with <strong><a class="research-person-link" href="https://neural-reckoning.org/dan_goodman.html" target="_blank" rel="noopener noreferrer">Dan Goodman</a></strong>, neuromodulatory neurons can change other neurons' parameters dynamically. The full research model is learned end-to-end and considerably richer than this illustration.</p>
+        </div>
+        <div class="research-resources">
+          <a href="https://neural-reckoning.org/pub_neuromodulation_enhances_sensory.html" target="_blank" rel="noopener noreferrer">Read the preprint ↗</a>
+          <a href="https://neural-reckoning.org/talk_2026_neuromodulation_paris.html" target="_blank" rel="noopener noreferrer">Watch my Paris talk ↗</a>
+          <a href="https://zenodo.org/records/21313625" target="_blank" rel="noopener noreferrer">Explore the Noisy SHD dataset ↗</a>
+          <a href="https://github.com/abdalalkilani/NeuromodulationSNN" target="_blank" rel="noopener noreferrer">Explore the research code ↗</a>
+        </div>
+      </div>
+    </section>
+    </div>
+    <div class="lab-footnote">
+      <button type="button" class="model-note-toggle" id="model-note-toggle" aria-expanded="false" aria-controls="model-note-panel"><span>About this model</span><span class="model-note-chevron" aria-hidden="true">⌄</span></button>
+      <div class="model-note-panel" id="model-note-panel" aria-hidden="true" inert>
+        <div class="model-note-inner">
+          <p><strong>The simulation.</strong> Neurons filter synaptic input, integrate a leaky membrane, then fire and reset at threshold, following the structure of the <a href="https://github.com/abdalalkilani/NeuromodulationSNN/blob/main/neuromod_snn/snn.py" target="_blank" rel="noopener noreferrer">research code's neuron equations</a>. Weights and timing are chosen for teaching. The memory chapter holds input coupling fixed while changing leakage.</p>
+          <p><strong>The comparison.</strong> Both replays use identical input with hand-designed modulation. The trained research model uses filtered readouts; this scene's outputs spike for clarity. Sharp peaks mark threshold events, not ion-channel action potentials.</p>
+          <p><strong>The animation and artwork.</strong> Dots suggest transmitter diffusion, enlarged and slowed. Their number shows connection strength, not molecule count; axon shape does not encode modulatory effect. The neuron body adapts <a href="https://commons.wikimedia.org/wiki/File:Neuron_simple_icon.svg" target="_blank" rel="noopener noreferrer">Neuron simple icon</a> by Jmarchn, with its axon and terminals removed, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</p>
+        </div>
+      </div>
+    </div>
+    <button type="button" id="restart-btn" class="research-restart" aria-hidden="true" tabindex="-1">
+      <span class="restart-fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="research-restart-symbol" aria-hidden="true">↺</span>
+      <span class="research-restart-label">Start again</span>
+    </button>
+  </main>
+  <script src="playground.js" defer></script>
+</body>
+</html>
